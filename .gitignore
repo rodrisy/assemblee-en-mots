@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+site/
+*.local.md
+hostility_model.npz
+hostility_score.py
