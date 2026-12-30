@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 
 from fr import bills
 from fr.sides import Sides
+from fr.wording import debate_names, is_stage_direction, repaired_scores
 
 CHUNK = 100
 RUN = "parlasent_v0.2.0_an"
@@ -32,12 +33,6 @@ def rows(path):
         yield from csv.DictReader(file)
 
 
-def topic_of(title: str) -> str:
-    """The same debate goes by small variants: "(suite)", a capital, spaces."""
-    title = re.sub(r"\s*\((suite|fin)\)\s*$", "", " ".join((title or "").split()))
-    return {"questions au gouvernement": "Questions au gouvernement", "motion de censure": "Motions de censure"}.get(title.lower(), title)
-
-
 def sentences_of(run, wanted=None) -> dict[str, list]:
     found = defaultdict(list)
     for row in rows(run / "sentences.csv"):
@@ -46,9 +41,16 @@ def sentences_of(run, wanted=None) -> dict[str, list]:
     return found
 
 
+def without_stage(said: list) -> list:
+    """What the speaker said; only after the attacks are marked, because those go by position."""
+    return [one for one in said if not (one[1].startswith("(") and is_stage_direction(one[1]))]
+
+
 def write(db, data, raw, g_index, group_code, write_json) -> dict:
     """``group_code`` maps a group's id to its code, ``g_index`` a code to its place on the site."""
     scores = {row["id"]: row for row in rows(data / "scores" / RUN / "speech_scores.csv") if row["score"]}
+    for speech, better in repaired_scores(data / "scores" / RUN).items():
+        scores[speech].update(better)
     sides = Sides(raw / "acteurs_historique.json.zip", data / "raw_senat" / "ODSEN_HISTOGROUPES.csv")
     files = bills.parse_archive(raw / "dossiers_17.json.zip")
     linker = bills.Linker(files)
@@ -70,17 +72,18 @@ def write(db, data, raw, g_index, group_code, write_json) -> dict:
 
     # A minister is one for the whole sitting, as in tone_summary.py.
     ministers = {(s[0], s[4]) for s in speeches if s[7]["speech_type"] == "government"}
-    names = Counter(topic_of(s[7]["title"]) for s in speeches)
+    named = debate_names([s[7]["title"] for s in speeches])
+    names = Counter(named[s[7]["title"]] for s in speeches)
     topics = [name for name, _ in names.most_common() if name]
     topic_index = {name: number for number, name in enumerate(topics)}
     # The committee of a debate: found sitting by sitting, kept only where every sitting that has one agrees.
     found = defaultdict(set)
-    for topic, sitting in {(topic_of(s[7]["title"]), s[2]) for s in speeches}:
+    for topic, sitting in {(named[s[7]["title"]], s[2]) for s in speeches}:
         found[topic].add(committee_of_bill.get(linker.match(bills.fold(topic), sitting)[0]))
     committee_by_topic = {topic: next(iter(some - {None})) for topic, some in found.items() if len(some - {None}) == 1}
     committees, people, p_index, out, linked = sorted(set(committee_by_topic.values())), [], {}, [], 0
     for record, position, sitting, day, person, speaker, role, score in speeches:
-        topic = topic_of(score["title"])
+        topic = named[score["title"]]
         committee = committee_by_topic.get(topic)
         linked += bool(committee)
         if person not in p_index:
@@ -99,12 +102,17 @@ def write(db, data, raw, g_index, group_code, write_json) -> dict:
     for row in rows(data / "scores" / HOSTILITY / "attacks.csv"):
         said[row["speech_id"]][int(row["sent_idx"])].append(1)
         attacks[row["speech_id"]] += 1
+    said = {speech: without_stage(own) for speech, own in said.items()}
     for row, s in zip(out, speeches):
-        row += [attacks[f"{s[0]}:{s[1]}"], len(said[f"{s[0]}:{s[1]}"])]
+        row += [attacks[f"{s[0]}:{s[1]}"], len(said[f"{s[0]}:{s[1]}"]), s[1]]
     for first in range(0, len(speeches), CHUNK):
-        write_json(f"sentences/{first // CHUNK}.json", [[s[0], s[6] or "", said[f"{s[0]}:{s[1]}"]] for s in speeches[first:first + CHUNK]])
+        write_json(f"sentences/{first // CHUNK}.json", [[s[0], s[1], said[f"{s[0]}:{s[1]}"]] for s in speeches[first:first + CHUNK]])
+    # where each sitting starts in the rows, so that a link can name a speech by sitting and position and survive a rebuild
+    sittings = {}
+    for number, s in enumerate(speeches):
+        sittings.setdefault(s[0], number)
     days = sorted({row[0] for row in out})
     day_index = {day: number for number, day in enumerate(days)}
-    write_json("discourse.json", {"topics": topics, "committees": committees, "people": people, "sides": SIDES, "days": days, "chunk": CHUNK,
+    write_json("discourse.json", {"topics": topics, "committees": committees, "people": people, "sides": SIDES, "days": days, "chunk": CHUNK, "sittings": sittings,
                                   "rows": [[day_index[row[0]], *row[1:]] for row in out]})
     return {"speeches": len(out), "topics": len(topics), "with_committee": linked, "groups": Counter(row[4] for row in out), "sides": Counter(SIDES[row[5]] for row in out)}

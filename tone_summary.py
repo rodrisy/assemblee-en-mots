@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from fr.sides import UNALIGNED, Sides  # noqa: E402
+from fr.wording import debate_names, repaired_scores  # noqa: E402
 
 ACTORS = ROOT / "data/raw_an/2026-12-28/acteurs_historique.json.zip"
 SENATE_GROUPS = ROOT / "data/raw_senat/ODSEN_HISTOGROUPES.csv"
@@ -54,6 +55,13 @@ def comparable(frame: pd.DataFrame, context: str) -> pd.DataFrame:
 
 def load(kind: str, sides: Sides) -> pd.DataFrame:
     scores = pd.read_csv(SCORES / RUNS[kind] / "speech_scores.csv", low_memory=False)
+    if kind != "europarl":           # the Assembly's record leaves a few stage directions inside speeches
+        better = pd.DataFrame.from_dict(repaired_scores(SCORES / RUNS[kind]), orient="index", columns=["score", "neg_share", "pos_share"])
+        scores = scores.set_index("id", drop=False).rename_axis(None)
+        scores.update(better)
+        scores = scores.reset_index(drop=True)
+        names = debate_names(scores.title.fillna("").tolist())
+        scores["title"] = scores.title.fillna("").map(names).replace("", np.nan)
     if kind == "europarl":
         scores["speaker"] = scores.member_first_name + " " + scores.member_last_name
         scores["person"] = scores.speaker

@@ -10,7 +10,7 @@ const D = {
     listnote:"Average tone of the speeches in a debate. Debates with fewer than 30 scored speeches are not shown.", about:"About these numbers", empty:"No debate has enough scored speeches in this period.",
     coverage:"The name of a debate is the Assembly's own. Debates left out of tiles and list for having fewer than 30 speeches in this period: {hidden}; search still finds them. The committee on a card is the one in charge of the bill debated, known for {com} of {all} speeches.",
     on:"speeches on", count:"scored speeches", one:"speech", many:"speeches", to_:"{low} to {high}", open:"Break down", close:"Hide breakdown", panel:"Breakdown", expand:"Expand to full width", shrink:"Back to the side panel", shut:"Close the breakdown",
-    tabs:{ sides:"Sides", groups:"Groups", people:"Deputies" }, facet:{ side:"Sides", group:"Groups", person:"Speakers" }, and:"and", clearall:"Clear all filters", remove:"Remove {v} from the filters",
+    tabs:{ sides:"Sides", groups:"Groups", people:"Deputies", time:"Over time" }, timeh:"Average tone by month", month:"Month", astable:"Show as a table", timenote:"Only months with at least 30 speeches from that side are drawn; the line breaks where months are missing (recess). The scale stops at −0.6 and +0.2 unless a value lies outside.", timefew:"Too few speeches to draw a line: a side needs at least 30 speeches in each of two months.", facet:{ side:"Sides", group:"Groups", person:"Speakers" }, and:"and", clearall:"Clear all filters", remove:"Remove {v} from the filters",
     side:{ opposition:"Opposition", majority:"Government side", government:"Ministers", unaligned:"No declared side" }, gov:"Government", nogroup:"No group",
     centre:"all speeches in this debate", centref:"{n} with these filters", hintgroup:"Click a group to see its speeches.", hintside:"Click a side to see its speeches.", hintperson:"Click a person to see their speeches.",
     groupsfoot:"Group on the day of the speech, in seating order from left to right; the list goes most speeches first, never ranked by tone. Ministers have no seat in the chamber, so they are only in the list. Groups under 30 speeches are shown but too small to rely on.",
@@ -20,7 +20,7 @@ const D = {
     peoplefoot:"Each value is the average tone of one person's speeches in this debate. Only people with at least 5 speeches in it are listed ({listed}); {below} spoke fewer times.", peoplenone:"Nobody has 5 or more speeches here yet.",
     peopleabout:"Each value is the average wording of one person's speeches in this debate. It describes words, not the person, and has not yet been checked against human ratings.", rowsabout:"Average with its 95 % interval. A row describes the wording of the speeches, not a position on the subject: a debate about crime reads as negative whatever is said about it.",
     per:"Tone per sentence", unper:"Hide tone per sentence", loading:"Loading sentences...", error:"The sentences could not be loaded.", snote:"The stronger the highlight, the further the sentence is from neutral: red for negative, blue for positive. Hover or tap a sentence for its value. The value of the speech is the mean of these.",
-    model:"Model classla/xlm-r-parlasent, scorer version 0.2.0", read:"Read in the transcript", shares:"{n} of sentences negative, {p} positive", spread:"{n} negative, {u} neutral, {p} positive", none:"No scored speech matches these filters.", reset:"Reset filters", untitled:"Untitled debate", committee:"Committee", },
+    model:"Model classla/xlm-r-parlasent, scorer version 0.2.0", read:"Read in the transcript", shares:"{n} of sentences negative, {p} positive", spread:"{n} negative, {u} neutral, {p} positive", none:"No scored speech matches these filters.", reset:"Reset filters", untitled:"Untitled debate", committee:"Committee", permalink:"Link to this speech", copy:"Copy link", copied:"Copied", quote:"Sentence by sentence", before:"Previous speech in this debate", after:"Next speech in this debate", debate:"All speeches in this debate", gone:"This speech is not in the data. It may be shorter than 50 words, or by the person chairing the sitting." },
   fr: { h1:"Comment parle l’Assemblée", alldebates:"Tous les débats", alltab:"Discours", more:"Afficher plus de débats", less:"Afficher moins", legend:"Taille : nombre de discours. Couleur : ton moyen. Les ministres comptent dans le chiffre central mais n’ont pas de part.", pick:"Choisissez un débat pour voir ses députés.", badge:"Expérimental v0.01", how:"Comment c’est mesuré",
     lead:"Chaque discours à l’Assemblée nationale depuis juillet 2024 reçoit une valeur de −1 à +1, phrase par phrase, en français. Elle décrit les mots employés, pas la position de la personne : un discours sur une guerre paraît négatif même s’il appelle à l’aide.",
     band:{ negative:"Négatif", neutral:"Neutre", positive:"Positif" }, all:"Tous les tons", search:"Quel débat vous intéresse ?", nomatch:"Aucun débat ne correspond", clear:"Effacer le débat", anytime:"Toutes les dates", from:"Du", to:"Au", apply:"Appliquer",
@@ -29,7 +29,7 @@ const D = {
     listnote:"Ton moyen des discours d’un débat. Les débats comptant moins de 30 discours ne sont pas affichés.", about:"À propos de ces chiffres", empty:"Aucun débat n’a assez de discours sur cette période.",
     coverage:"Le nom d’un débat est celui de l’Assemblée. Débats absents des tuiles et de la liste car comptant moins de 30 discours sur la période : {hidden} ; la recherche les trouve quand même. La commission indiquée sur une fiche est celle saisie au fond, connue pour {com} discours sur {all}.",
     on:"discours sur", count:"discours avec une valeur", one:"discours", many:"discours", to_:"{low} à {high}", open:"Détailler", close:"Masquer la répartition", panel:"Répartition", expand:"Agrandir sur toute la largeur", shrink:"Revenir au panneau latéral", shut:"Fermer la répartition",
-    tabs:{ sides:"Camps", groups:"Groupes", people:"Députés" }, facet:{ side:"Camps", group:"Groupes", person:"Orateurs" }, and:"et", clearall:"Effacer tous les filtres", remove:"Retirer {v} des filtres",
+    tabs:{ sides:"Camps", groups:"Groupes", people:"Députés", time:"Dans le temps" }, timeh:"Ton moyen par mois", month:"Mois", astable:"Afficher en tableau", timenote:"Seuls les mois comptant au moins 30 discours de ce camp sont tracés ; la ligne s’interrompt quand des mois manquent (hors session). L’échelle va de −0,6 à +0,2, sauf si une valeur en sort.", timefew:"Trop peu de discours pour tracer une ligne : il faut au moins 30 discours d’un camp dans chacun de deux mois.", facet:{ side:"Camps", group:"Groupes", person:"Orateurs" }, and:"et", clearall:"Effacer tous les filtres", remove:"Retirer {v} des filtres",
     side:{ opposition:"Opposition", majority:"Camp du gouvernement", government:"Ministres", unaligned:"Sans camp déclaré" }, gov:"Gouvernement", nogroup:"Sans groupe",
     centre:"tous les discours de ce débat", centref:"{n} avec ces filtres", hintgroup:"Cliquez sur un groupe pour voir ses discours.", hintside:"Cliquez sur un camp pour voir ses discours.", hintperson:"Cliquez sur une personne pour voir ses discours.",
     groupsfoot:"Groupe au jour du discours, dans l’ordre des sièges de gauche à droite ; la liste va du plus au moins de discours, jamais classée par ton. Les ministres n’ont pas de siège dans l’hémicycle : ils ne figurent que dans la liste. Les groupes de moins de 30 discours sont affichés mais trop petits pour être fiables.",
@@ -39,7 +39,7 @@ const D = {
     peoplefoot:"Chaque valeur est le ton moyen des discours d’une personne dans ce débat. Seules les personnes comptant au moins 5 discours figurent ici ({listed}) ; {below} se sont exprimées moins souvent.", peoplenone:"Personne n’a encore 5 discours ou plus ici.",
     peopleabout:"Chaque valeur est la moyenne des mots employés par une personne dans ce débat. Elle décrit des mots, pas la personne, et n’a pas encore été comparée à des évaluations humaines.", rowsabout:"Moyenne avec son intervalle à 95 %. Une ligne décrit les mots employés, pas une position sur le sujet : un débat sur la criminalité paraît négatif quoi qu’on en dise.",
     per:"Ton par phrase", unper:"Masquer le ton par phrase", loading:"Chargement des phrases...", error:"Les phrases n’ont pas pu être chargées.", snote:"Plus le surlignage est intense, plus la phrase s’éloigne du neutre : rouge pour négatif, bleu pour positif. Survolez ou touchez une phrase pour voir sa valeur. La valeur du discours est la moyenne de ces valeurs.",
-    model:"Modèle classla/xlm-r-parlasent, version de la notation 0.2.0", read:"Lire dans le compte rendu", shares:"{n} des phrases négatives, {p} positives", spread:"{n} négatifs, {u} neutres, {p} positifs", none:"Aucun discours ne correspond à ces filtres.", reset:"Réinitialiser les filtres", untitled:"Débat sans titre", committee:"Commission", },
+    model:"Modèle classla/xlm-r-parlasent, version de la notation 0.2.0", read:"Lire dans le compte rendu", shares:"{n} des phrases négatives, {p} positives", spread:"{n} négatifs, {u} neutres, {p} positifs", none:"Aucun discours ne correspond à ces filtres.", reset:"Réinitialiser les filtres", untitled:"Débat sans titre", committee:"Commission", permalink:"Lien vers ce discours", copy:"Copier le lien", copied:"Copié", quote:"Phrase par phrase", before:"Discours précédent dans ce débat", after:"Discours suivant dans ce débat", debate:"Tous les discours de ce débat", gone:"Ce discours ne figure pas dans les données. Il compte peut-être moins de 50 mots, ou vient de la présidence de séance." },
 };
 const d_ = (key) => D[lang][key];
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
@@ -111,12 +111,12 @@ function wireSentences(box, load) {
 }
 
 /** One speech: discourse-card.tsx. */
-function speechCard({ id, name, photo = "", href, color, meta, title, titleHref, score, neg, pos, tags = "", attacks = 0 }) {
+function speechCard({ id, name, photo = "", href, color, meta, title, titleHref, score, neg, pos, tags = "", attacks = 0, permalink = "" }) {
   const shares = fill(d_("shares"), { n: share(neg), p: share(pos) });
   return `<article class="cmp-card dsc-card"><header class="dsc-card-who">${face(name, color, "", photo)}<div class="dsc-card-id">${href ? `<a class="dsc-card-name" href="${href}">${esc(name)}</a>` : `<span class="dsc-card-name">${esc(name)}</span>`}<span class="dsc-card-meta">${meta}</span></div>${chip(score)}</header>
     <h3 lang="fr">${titleHref ? `<a href="${titleHref}">${esc(title)}</a>` : esc(title || d_("untitled"))}</h3>
     <p class="dsc-card-bar" ${tip({ title: name, score, line: shares })}>${bar(neg, pos)}<span class="sr-only">${shares}</span></p>
-    <footer class="dsc-card-foot"><div class="dsc-card-topics">${attacks ? `<span class="dsc-attacks">${attacks === 1 ? d_("attacks1") : fill(d_("attacksn"), { n: num(attacks) })}</span>` : ""}${tags}</div>${toggle(id)}</footer></article>`;
+    <footer class="dsc-card-foot"><div class="dsc-card-topics">${attacks ? `<span class="dsc-attacks">${attacks === 1 ? d_("attacks1") : fill(d_("attacksn"), { n: num(attacks) })}</span>` : ""}${tags}</div>${permalink ? `<a class="dsc-permalink" href="${permalink}">${d_("permalink")}</a>` : ""}${toggle(id)}</footer></article>`;
 }
 
 function pager(current, total, href) {
@@ -146,23 +146,62 @@ function groupHemicycle(wedges, centre, under, wide) {
     <text y="-14" text-anchor="middle" class="dsc-hemi-value">${centre}</text><text y="2" text-anchor="middle" class="dsc-hemi-under">${esc(under)}</text></g></svg>`;
 }
 
+/* ---- tone by month, one line per side ---- */
+const LINES_OF = { opposition: "#4a3aa7", majority: "#1baf7a", government: "#a8327a" };
+function timeView(rows) {
+  const months = new Map();
+  for (const r of rows) { const key = `${r.day.slice(0, 7)}|${r.side}`; if (months.has(key)) months.get(key).push(r); else months.set(key, [r]); }
+  const lines = Object.keys(LINES_OF).map((side) => ({ side, points: [...months].filter(([key, own]) => key.endsWith(`|${side}`) && own.length >= MIN_ROW).map(([key, own]) => ({ month: key.slice(0, 7), ...summary(own) })).sort((a, b) => a.month < b.month ? -1 : 1) })).filter((line) => line.points.length > 1);
+  if (!lines.length) return `<div class="dsc-view"><p>${d_("timefew")}</p></div>`;
+  const number = (month) => +month.slice(0, 4) * 12 + +month.slice(5) - 1, used = [...new Set(lines.flatMap((line) => line.points.map((p) => p.month)))].sort(), first = number(used[0]), last = number(used[used.length - 1]);
+  const values = lines.flatMap((line) => line.points.map((p) => p.mean)), low = Math.min(-0.6, Math.floor(Math.min(...values) * 5) / 5), high = Math.max(0.2, Math.ceil(Math.max(...values) * 5) / 5);
+  const W = 760, H = 300, L = 44, R = 205, T = 12, B = 34, x = (month) => L + (number(month) - first) / Math.max(1, last - first) * (W - L - R), y = (value) => T + (high - value) / (high - low) * (H - T - B);
+  const name = (month, style) => new Date(`${month}-15T12:00:00`).toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { month: style, year: "numeric" });
+  const ticks = []; for (let v = high; v >= low - 1e-9; v -= 0.2) ticks.push(Math.abs(v) < 1e-9 ? 0 : v);
+  const path = (points) => points.map((p, i) => `${i && number(p.month) - number(points[i - 1].month) === 1 ? "L" : "M"}${x(p.month).toFixed(1)} ${y(p.mean).toFixed(1)}`).join("");
+  const labels = lines.map((line) => ({ side: line.side, y: y(line.points[line.points.length - 1].mean) })).sort((a, b) => a.y - b.y); labels.forEach((one, i) => { if (i && one.y - labels[i - 1].y < 17) one.y = labels[i - 1].y + 17; });
+  const wide = Math.max(24, (W - L - R) / Math.max(1, last - first)), at = (month) => lines.map((line) => [line, line.points.find((p) => p.month === month)]).filter(([, p]) => p);
+  const quarter = used.filter((month, i) => !i || number(month) - first >= 0 && ["01", "04", "07", "10"].includes(month.slice(5)) && x(month) - x(used[0]) > 90);
+  return `<div class="dsc-view"><h3 class="dsc-mep-h">${d_("timeh")}</h3><div class="scroll"><svg class="time" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(d_("timeh"))}">
+    ${ticks.map((v) => `<path d="M${L} ${y(v).toFixed(1)}H${W - R}" class="${v === 0 ? "zero" : "grid"}"/><text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${toneValue(v)}</text>`).join("")}
+    ${quarter.map((month) => `<text x="${x(month).toFixed(1)}" y="${H - 10}" text-anchor="middle">${esc(name(month, "short"))}</text>`).join("")}
+    ${lines.map((line) => `<path d="${path(line.points)}" fill="none" stroke="${LINES_OF[line.side]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${line.points.map((p) => `<circle cx="${x(p.month).toFixed(1)}" cy="${y(p.mean).toFixed(1)}" r="4" fill="${LINES_OF[line.side]}" stroke="#fff" stroke-width="1.5"/>`).join("")}`).join("")}
+    ${labels.map((one) => `<circle cx="${W - R + 14}" cy="${one.y.toFixed(1)}" r="4" fill="${LINES_OF[one.side]}"/><text x="${W - R + 23}" y="${(one.y + 4).toFixed(1)}" class="name">${esc(d_("side")[one.side])}</text>`).join("")}
+    ${used.map((month) => `<g class="col" ${tip({ title: name(month, "long"), lines: at(month).map(([line, p]) => [LINES_OF[line.side], toneValue(p.mean), `${d_("side")[line.side]}, ${speeches_(p.n)}`]) })}><rect x="${(x(month) - wide / 2).toFixed(1)}" y="${T}" width="${wide.toFixed(1)}" height="${H - T - B}" fill="transparent"/><path d="M${x(month).toFixed(1)} ${T}V${H - B}"/></g>`).join("")}</svg></div>
+    <p class="dsc-foot">${d_("timenote")}</p><details class="dsc-about"><summary>${d_("astable")}</summary><div class="scroll"><table><thead><tr><th scope="col">${d_("month")}</th>${lines.map((line) => `<th scope="col" class="num">${esc(d_("side")[line.side])}</th>`).join("")}</tr></thead><tbody>${used.map((month) => `<tr><th scope="row">${esc(name(month, "long"))}</th>${lines.map((line) => { const p = line.points.find((one) => one.month === month); return `<td class="num">${p ? `${toneValue(p.mean)} <span class="muted small">(${num(p.n)})</span>` : "–"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div></details><p class="dsc-foot">${d_("sidesfoot")}</p></div>`;
+}
+
 /* ---- the page ---- */
 let feed;       // the rows as objects, built once
 const GOV = -1, NOGROUP = -2;
 async function loadFeed() {
   if (feed) return feed;
   const data = await get("discourse.json");
-  const rows = data.rows.map((r, i) => ({ i, day: data.days[r[0]], topic: r[1], com: r[2], person: r[3], group: r[4], side: data.sides[r[5]], score: r[6], neg: r[7], pos: r[8], attacks: r[9], said: r[10] }));
+  const rows = data.rows.map((r, i) => ({ i, day: data.days[r[0]], topic: r[1], com: r[2], person: r[3], group: r[4], side: data.sides[r[5]], score: r[6], neg: r[7], pos: r[8], attacks: r[9], said: r[10], position: r[11] }));
   return feed = { ...data, rows };
 }
+const sittingOf = (F, i) => { let found = ""; for (const [record, first] of F.starts ??= Object.entries(F.sittings).sort((a, b) => a[1] - b[1])) { if (first > i) break; found = record; } return found; };
+const speechLink = (F, r) => `#/speech/${sittingOf(F, r.i)}/${r.position}`;
+const loadSpeech = async (F, i) => { const [record, , list] = (await get(`sentences/${Math.floor(i / F.chunk)}.json`))[i % F.chunk]; return { record, list }; };
+/* Addresses name a debate, committee or person by something that survives a rebuild, never by its place in a list. */
+const slug = (text) => fold(text).replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const topicKey = (F, i) => slug(F.topics[i]), personKey = (F, i) => F.people[i][0];
+const keysOf = (F) => F.keys ??= { topic: new Map([...F.topics.map((name, i) => [slug(name), String(i)]), ...F.committees.map((name, i) => [`com-${slug(name)}`, `c${i}`])]), person: new Map(F.people.map(([id], i) => [id, String(i)])) };
+/** Between the address and the numbers the page works with. */
+function decodeQuery(F, q) { const keys = keysOf(F); if (q.topic) q.topic = keys.topic.get(q.topic) ?? ""; if (q.person) q.person = q.person.split(",").map((id) => keys.person.get(id)).filter(Boolean).join(","); return q; }
+const encodeQuery = (F, q) => ({ ...q, ...(q.topic ? { topic: q.topic[0] === "c" ? `com-${slug(F.committees[+q.topic.slice(1)])}` : topicKey(F, +q.topic) } : {}), ...(q.person ? { person: q.person.split(",").map((i) => personKey(F, +i)).join(",") } : {}) });
+/** What a card says about a speech of the feed, the same on every page. */
+const cardOf = (F, r) => { const [id, name, isDeputy] = F.people[r.person];
+  return { id: r.i, name, photo: M.people[id], href: isDeputy ? `#/deputy/${id}/tone` : "", color: groupColor(r.group), title: F.topics[r.topic], score: r.score, neg: r.neg, pos: r.pos, attacks: r.attacks, permalink: speechLink(F, r),
+    meta: `<span class="dsc-card-group">${r.group === NOGROUP ? "" : r.group >= 0 && M.groups[I.groups[r.group].code] ? logo(M.groups[I.groups[r.group].code]) : `<i class="dot" style="background:${esc(groupColor(r.group))}"></i>`}${esc(groupName(r.group))}</span>${r.side === "unaligned" || r.side === "government" ? "" : `<span>${d_("side")[r.side]}</span>`}<time datetime="${r.day}">${day(r.day)}</time>` }; };
 const groupName = (g) => g === GOV ? d_("gov") : g === NOGROUP ? d_("nogroup") : I.groups[g].code;
 const groupColor = (g) => g < 0 ? "#163980" : I.groups[g].color;
 
 async function discoursePage(query) {
   if (!feed) main.innerHTML = `<p class="muted">${t("loading")}</p>`;
-  const F = await loadFeed(), q = Object.fromEntries(query);
-  if (!/^#\/?(discourse|$|\?)/.test(location.hash)) return;                 // the reader has moved on
-  const raw = (changes) => { const next = { ...q, ...changes }; if (!("page" in changes)) next.page = null; const kept = new URLSearchParams(Object.entries(next).filter(([, value]) => value)); return `#/discourse${kept.size ? `?${kept}` : ""}`; }, href = (changes) => esc(raw(changes));
+  const still = visit(), F = await loadFeed(), q = decodeQuery(F, Object.fromEntries(query));
+  if (!still()) return;                 // the reader has moved on
+  const raw = (changes) => { const next = { ...q, ...changes }; if (!("page" in changes)) next.page = null; const kept = new URLSearchParams(Object.entries(encodeQuery(F, next)).filter(([, value]) => value)); return `#/discourse${kept.size ? `?${kept}` : ""}`; }, href = (changes) => esc(raw(changes));
   const com = /^c\d+$/.test(q.topic) ? +q.topic.slice(1) : null, chosen = com === null && /^\d+$/.test(q.topic || "") && F.topics[+q.topic] ? +q.topic : null, picked = com !== null && F.committees[com] ? `c${com}` : chosen;
   const label = com !== null && F.committees[com] ? `${d_("committee")} ${topic(F.committees[com])}` : chosen !== null ? F.topics[chosen] : null, french = chosen !== null ? ' lang="fr"' : "";
   const sel = Object.fromEntries(["side", "group", "person"].map((kind) => [kind, (q[kind] || "").split(",").filter(Boolean)]));
@@ -174,7 +213,7 @@ async function discoursePage(query) {
   const toned = q.band ? onTopic.filter((r) => bandOf(r.score) === q.band) : onTopic, listed = [...facets(toned)];
   if (q.sort === "oldest") listed.reverse(); else if (q.sort === "most_negative") listed.sort((a, b) => a.score - b.score); else if (q.sort === "most_positive") listed.sort((a, b) => b.score - a.score); else if (q.sort === "most_attacks") listed.sort((a, b) => b.attacks - a.attacks || a.score - b.score);
   const everyTopic = grouped(inTime.filter((r) => r.topic >= 0), (r) => r.topic), topics = everyTopic.filter((s) => s.n >= MIN_ROW);
-  const faceted = Object.values(sel).some((list) => list.length), view = ["sides", "groups", "people"].includes(q.tab) ? q.tab : null;
+  const faceted = Object.values(sel).some((list) => list.length), view = ["sides", "groups", "people", "time"].includes(q.tab) ? q.tab : null;
   const rowTip = (s, title) => tip({ title, score: s.mean, range: s.n > 1 ? range(s) : "", line: `${speeches_(s.n)} · ${fill(d_("spread"), { n: share(s.neg), u: share(Math.max(0, 1 - s.neg - s.pos)), p: share(s.pos) })}`, warning: s.n < MIN_ROW ? d_("few") : "" });
 
   const shown = q.debates === "all" ? topics : topics.slice(0, 14);
@@ -194,6 +233,7 @@ async function discoursePage(query) {
       const all = grouped(facets(onTopic, "side"), (r) => r.side);
       return `<div class="dsc-view"><ul class="side-cards">${F.sides.map((side) => all.find((s) => s.key === side)).filter(Boolean).map((s) => `<li><a class="dsc-mep side-card" href="${flip("side", s.key)}"${sel.side.includes(s.key) ? ' aria-current="true"' : ""} ${rowTip(s, d_("side")[s.key])}><span class="side-swatch" style="background:${toneColor(s.mean)}" aria-hidden="true"></span><span class="dsc-mep-name">${d_("side")[s.key]}</span><span class="dsc-mep-tone">${chip(s.mean)}${bar(s.neg, s.pos)}</span><span class="dsc-mep-meta">${speeches_(s.n)} · ${range(s)}</span></a></li>`).join("")}</ul><p class="dsc-foot dsc-hint">${d_("hintside")}</p><p class="dsc-foot">${d_("sidesfoot")}</p>${about(d_("rowsabout"))}</div>`;
     },
+    time() { return timeView(facets(onTopic)); },
     people() {
       if (picked === null) return `<p class="dsc-view">${d_("pick")} <a href="#/ranking">${r_("link")}</a></p>`;
       const rows = facets(onTopic, "person"), last = new Map(); for (const r of rows) if (!last.has(r.person)) last.set(r.person, r);
@@ -205,7 +245,7 @@ async function discoursePage(query) {
   };
   const heard = facets(onTopic, "group"), wedges = grouped(heard.filter((r) => r.group >= 0), (r) => r.group).sort((a, b) => a.key - b.key).map((s) => ({ ...s, label: groupName(s.key), href: flip("group", s.key), on: sel.group.includes(String(s.key)), tip: rowTip(s, I.groups[s.key].name) }));
   const narrowed = sel.side.length + sel.person.length > 0;
-  const tabs = ["speeches", "sides", "groups", "people"].map((key) => `<a href="${href({ tab: key === "speeches" ? null : key })}"${(view ?? "speeches") === key ? ' aria-current="page"' : ""}>${key === "speeches" ? d_("alltab") : d_("tabs")[key]}</a>`).join("");
+  const tabs = ["speeches", "sides", "groups", "people", "time"].map((key) => `<a href="${href({ tab: key === "speeches" ? null : key })}"${(view ?? "speeches") === key ? ' aria-current="page"' : ""}>${key === "speeches" ? d_("alltab") : d_("tabs")[key]}</a>`).join("");
 
   /* filters */
   const years = [...new Set(F.days.map((one) => one.slice(0, 4)))].reverse(), year = years.find((y) => q.from === `${y}-01-01` && q.to === `${y}-12-31`), sort = D.en.sort[q.sort] ? q.sort : "newest";
@@ -213,10 +253,8 @@ async function discoursePage(query) {
   const facetLabel = (kind, value) => kind === "side" ? d_("side")[value] : kind === "group" ? groupName(+value) : F.people[value]?.[1] ?? value;
   const chosenFacets = ["side", "group", "person"].filter((kind) => sel[kind].length), whole = picked !== null && !faceted && !q.band && onTopic.length ? summary(onTopic) : null;
   const pages = Math.max(1, Math.ceil(listed.length / FEED)), page = Math.min(pages, Math.max(1, +q.page || 1));
-  const card = (r) => { const [id, name, isDeputy] = F.people[r.person];
-    return speechCard({ id: r.i, name, photo: M.people[id], href: isDeputy ? `#/deputy/${id}/tone` : "", color: groupColor(r.group), title: F.topics[r.topic], titleHref: r.topic >= 0 && r.topic !== chosen ? href({ topic: String(r.topic) }) : "", score: r.score, neg: r.neg, pos: r.pos, attacks: r.attacks,
-      meta: `<span class="dsc-card-group">${r.group === NOGROUP ? "" : r.group >= 0 && M.groups[I.groups[r.group].code] ? logo(M.groups[I.groups[r.group].code]) : `<i class="dot" style="background:${esc(groupColor(r.group))}"></i>`}${esc(groupName(r.group))}</span>${r.side === "unaligned" || r.side === "government" ? "" : `<span>${d_("side")[r.side]}</span>`}<time datetime="${r.day}">${day(r.day)}</time>`,
-      tags: r.com >= 0 ? `<ul class="dsc-tags"><li><a href="${href({ topic: `c${r.com}` })}"${r.com === com ? ' aria-current="true"' : ""}>${d_("committee")} ${esc(topic(F.committees[r.com]))}</a></li></ul>` : "" }); };
+  const card = (r) => speechCard({ ...cardOf(F, r), titleHref: r.topic >= 0 && r.topic !== chosen ? href({ topic: String(r.topic) }) : "",
+    tags: r.com >= 0 ? `<ul class="dsc-tags"><li><a href="${href({ topic: `c${r.com}` })}"${r.com === com ? ' aria-current="true"' : ""}>${d_("committee")} ${esc(topic(F.committees[r.com]))}</a></li></ul>` : "" });
 
   main.innerHTML = `<div class="dsc-shell">
     <section class="hero"><div class="hero-text"><h1>${d_("h1")}</h1><p>${d_("lead")}</p><p class="hero-links"><span class="dsc-badge">${d_("badge")}</span> <a href="#/about">${d_("how")}</a></p>
@@ -234,7 +272,7 @@ async function discoursePage(query) {
 
   /* behaviour */
   const shell = main.firstElementChild, input = shell.querySelector(".dsc-topic-search input"), options = document.getElementById("dsc-options");
-  if (!view) wireSentences(shell.querySelector(".dsc-list"), async (id) => { const [record, , list] = (await get(`sentences/${Math.floor(id / F.chunk)}.json`))[id % F.chunk]; return { list, link: out(`${SITE}/17/comptes-rendus/seance/${esc(record)}`, d_("read")) }; });
+  if (!view) wireSentences(shell.querySelector(".dsc-list"), async (id) => { const { record, list } = await loadSpeech(F, +id); return { list, link: out(`${SITE}/17/comptes-rendus/seance/${esc(record)}`, d_("read")) }; });
   shell.querySelector(".dsc-dates form")?.addEventListener("submit", (event) => { event.preventDefault(); const form = Object.fromEntries(new FormData(event.target)); location.hash = raw({ from: form.from, to: form.to }); });
   const choices = [...F.committees.map((name, i) => ({ id: `c${i}`, label: `${d_("committee")} ${topic(name)}`, n: inTime.filter((r) => r.com === i).length })), ...everyTopic.map((s) => ({ id: String(s.key), label: F.topics[s.key], n: s.n, fr: true }))].filter((one) => one.n).map((one) => ({ ...one, folded: fold(one.label) }));
   let found = [], active = 0;
@@ -252,13 +290,34 @@ async function discoursePage(query) {
   options.addEventListener("mousedown", (event) => event.preventDefault()); options.addEventListener("mousemove", (event) => { const li = event.target.closest("[data-i]"); if (li && +li.dataset.i !== active) mark(+li.dataset.i, false); }); options.addEventListener("click", (event) => { const li = event.target.closest("[data-i]"); if (li) { active = +li.dataset.i; choose(); } });
 }
 
+/* ---- one speech, with an address of its own: #/speech/<sitting>/<position in the sitting> ---- */
+async function speechPage(record, position) {
+  main.innerHTML = `<p class="muted">${t("loading")}</p>`;
+  const still = visit(), F = await loadFeed(), first = F.sittings[record];
+  let r; if (first !== undefined) for (let i = first; i < F.rows.length && sittingOf(F, i) === record; i++) if (F.rows[i].position === +position) { r = F.rows[i]; break; }
+  if (!r) { if (still()) main.innerHTML = `<h1>${t("missing")}</h1><p>${d_("gone")}</p>`; return; }
+  const { list } = await loadSpeech(F, r.i);
+  if (!still()) return;
+  // rows run from the last speech to the first
+  const same = (step) => { for (let i = r.i + step; F.rows[i]?.day === r.day; i += step) if (F.rows[i].topic === r.topic) return F.rows[i]; };
+  const beside = (one, label) => one ? `<a href="${speechLink(F, one)}"><small>${label}</small>${esc(F.people[one.person][1])} ${chip(one.score)}</a>` : "<span></span>";
+  const it = cardOf(F, r);
+  main.innerHTML = `<div class="dsc-shell speech-page"><header class="dsc-card-who">${face(it.name, it.color, "dsc-card-face large", it.photo)}<div class="dsc-card-id"><h1>${it.href ? `<a class="dsc-card-name" href="${it.href}">${esc(it.name)}</a>` : esc(it.name)}</h1><span class="dsc-card-meta">${it.meta}</span></div>${chip(r.score)}</header>
+    <h2 lang="fr">${esc(it.title ?? d_("untitled"))}</h2>${bar(r.neg, r.pos)}
+    <p class="speech-facts">${fill(d_("shares"), { n: share(r.neg), p: share(r.pos) })}${r.attacks ? ` · <span class="dsc-attacks">${r.attacks === 1 ? d_("attacks1") : fill(d_("attacksn"), { n: num(r.attacks) })}</span>` : ""}</p>
+    ${sentenceFlow(list)}
+    <p class="speech-links">${out(`${SITE}/17/comptes-rendus/seance/${esc(record)}`, d_("read"))} <button type="button" class="dsc-toggle" id="copy">${d_("copy")}</button>${r.topic >= 0 ? ` <a href="#/discourse?topic=${topicKey(F, r.topic)}">${d_("debate")}</a>` : ""} <a href="#/about">${d_("how")}</a></p>
+    <nav class="speech-beside">${beside(same(1), d_("before"))}${beside(same(-1), d_("after"))}</nav></div>`;
+  document.getElementById("copy").addEventListener("click", async ({ currentTarget: button }) => { try { await navigator.clipboard.writeText(location.href); button.textContent = d_("copied"); } catch { prompt(d_("copy"), location.href); } });
+}
+
 /* ---- hover cards and menus, for every page: discourse-shell.tsx ---- */
 const tipBox = document.createElement("div"); tipBox.className = "dsc-tip dsc-page"; tipBox.hidden = true; tipBox.setAttribute("aria-hidden", "true"); document.body.append(tipBox);
 let tipOf = null;
 document.addEventListener("pointermove", (event) => {
   const source = event.pointerType === "touch" ? null : event.target.closest?.("[data-tip]");
   if (!source) { tipBox.hidden = true; tipOf = null; return; }
-  if (source !== tipOf) { tipOf = source; const data = JSON.parse(source.dataset.tip); tipBox.innerHTML = `<b>${esc(data.title)}</b><div>${chip(data.score)}${data.range ? `<span class="dsc-interval">${data.range}</span>` : ""}</div>${data.line ? `<div>${esc(data.line)}</div>` : ""}${data.warning ? `<div class="dsc-tip-warning">${esc(data.warning)}</div>` : ""}`; }
+  if (source !== tipOf) { tipOf = source; const data = JSON.parse(source.dataset.tip); tipBox.innerHTML = `<b>${esc(data.title)}</b>${data.lines ? data.lines.map(([color, value, label]) => `<div class="tip-line"><i style="background:${esc(color)}"></i><strong>${esc(value)}</strong> ${esc(label)}</div>`).join("") : ""}<div${data.score === undefined ? " hidden" : ""}>${data.score === undefined ? "" : chip(data.score)}${data.range ? `<span class="dsc-interval">${data.range}</span>` : ""}</div>${data.line ? `<div>${esc(data.line)}</div>` : ""}${data.warning ? `<div class="dsc-tip-warning">${esc(data.warning)}</div>` : ""}`; }
   tipBox.hidden = false; tipBox.style.left = `${Math.min(event.clientX + 14, innerWidth - 250)}px`; tipBox.style.top = `${Math.min(event.clientY + 14, innerHeight - 110)}px`;
 });
 addEventListener("hashchange", () => { tipBox.hidden = true; tipOf = null; });

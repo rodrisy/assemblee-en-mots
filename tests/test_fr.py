@@ -13,6 +13,7 @@ from fr.roll_calls import ABSTENTION, AGAINST, EXCUSED, FOR, kind_of, parse_roll
 from fr.senate import parse_day
 from fr.sides import MAJORITY, OPPOSITION, UNALIGNED, assembly_side, senate_side
 from fr.stats import counts_for_stats, majority, share
+from fr.wording import debate_names, is_stage_direction
 
 NIL = {"@xsi:nil": "true"}
 
@@ -166,6 +167,22 @@ class Side(unittest.TestCase):
         self.assertEqual([senate_side("UMP", day) for day in ("2010-01-10", "2013-01-10", "2018-01-10", "2025-01-10")], [MAJORITY, OPPOSITION, OPPOSITION, MAJORITY])
         self.assertEqual([senate_side("SOC", day) for day in ("2010-01-10", "2013-01-10", "2018-01-10")], [OPPOSITION, MAJORITY, OPPOSITION])
         self.assertEqual(senate_side("UC", "2018-01-10"), UNALIGNED)
+
+
+class WordingTests(unittest.TestCase):
+    def test_stage_directions(self):
+        for text in ("(Applaudissements sur les bancs du groupe HOR.", "(Le temps de parole étant écoulé, Mme la présidente coupe le micro de l’orateur.)",
+                     "(Les membres du gouvernement se lèvent et applaudissent.", "(L’oratrice, émue, s’interrompt. – Mme Exemple applaudit également."):
+            self.assertTrue(is_stage_direction(text), text)
+        for text in ("(je cite) la loi", "Vous applaudissez (à tort) !", "(Applaudissements prolongés sur les bancs.H Puisque nous parlons, continuons.", "Il a dit (Applaudissements"):
+            self.assertFalse(is_stage_direction(text), text)
+
+    def test_one_name_per_debate(self):
+        names = debate_names(["Budget – Santé"] * 3 + ["Budget - santé (suite)", "Motion de censure", "", None])
+        self.assertEqual(names["Budget - santé (suite)"], "Budget – Santé")
+        self.assertEqual(names["Motion de censure"], "Motions de censure")
+        self.assertEqual((names[""], names[None]), ("", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

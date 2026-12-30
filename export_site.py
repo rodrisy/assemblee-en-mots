@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 
 from build_db import DATABASE, HERE
 import export_discourse
+from fr.wording import repaired_scores
 from fr.stats import NO_GROUP, counts_for_stats, majority, share
 
 SITE = HERE / "site"
@@ -46,6 +47,7 @@ def load_tone() -> tuple[dict | None, dict]:
     if scores.exists():
         with scores.open(encoding="utf-8", newline="") as file:
             by_id = {row["id"]: round(float(row["score"]), 2) for row in csv.DictReader(file) if row["score"]}
+        by_id.update((speech, round(better["score"], 2)) for speech, better in repaired_scores(scores.parent).items())
     return json.loads(path.read_text(encoding="utf-8")), by_id
 
 
@@ -57,13 +59,15 @@ def write_candidates(tone: dict, db) -> None:
         run = DATABASE.parent.parent / "scores" / name
         said.update(export_discourse.sentences_of(run, wanted))
         shares.update((row["id"], [round(float(row[key]), 3) for key in ("neg_share", "pos_share")]) for row in export_discourse.rows(run / "speech_scores.csv") if row["id"] in wanted)
+        shares.update((speech, [round(better[key], 3) for key in ("neg_share", "pos_share")]) for speech, better in repaired_scores(run).items() if speech in wanted)
     listed = []
+    seated = {who["name"]: (who["ids"].get("Assembly") or [None])[0] for who in json.loads((HERE / "candidates.json").read_text(encoding="utf-8"))}
     for number, who in enumerate(tone["candidates"]):
         contexts = [{key: value for key, value in context.items() if key != "speeches"} for context in who["contexts"]]
-        speeches = [[day, title if isinstance(title, str) else "", score, position, *shares[str(id_)], said[str(id_)]]
+        speeches = [[day, title if isinstance(title, str) else "", score, position, *shares[str(id_)], export_discourse.without_stage(said[str(id_)])]
                     for position, context in enumerate(who["contexts"]) for day, title, score, id_ in context["speeches"]]
         write(f"candidate/{number}.json", sorted(speeches, key=lambda speech: speech[0], reverse=True))
-        listed.append({**{key: who[key] for key in ("name", "party", "status")}, "contexts": contexts})
+        listed.append({**{key: who[key] for key in ("name", "party", "status")}, "assembly": seated.get(who["name"]), "contexts": contexts})
     write("candidates.json", {"built": tone["built"], "scored": tone["scored"], "prepared": tone["prepared"], "minSpeeches": tone["minSpeeches"], "assembly": tone["contexts"], "candidates": listed})
 
 

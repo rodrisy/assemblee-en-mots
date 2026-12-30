@@ -79,6 +79,7 @@ $PY tone_summary.py && python3.12 export_site.py
 $PY hostility_score.py --status      # what is scored
 $PY hostility_filter.py              # about 2 minutes: which sentences the big model must read
 $PY hostility_score.py               # resumable; writes attacks.csv when finished
+$PY hostility_second.py embed        # about 15 minutes, resumable; then train, then apply
 python3.12 hostility_watch.py        # live view
 ```
 
@@ -88,11 +89,27 @@ python3.12 hostility_watch.py        # live view
   300 unseen sentences: AUC 0.97 (tone alone 0.69), but only 23 attacks among them.
 - 332,880 of 754,957 sentences read by the big model. A small filter set aside the other 422,077 as very unlikely;
   on a random sample it lost about 10 % of the attacks among the less negative sentences, about 1 % of all.
-- Second blind check, 290 sentences by side (`audit_by_side.csv`): at the loose cut-off (-1) 59 % of flagged
-  opposition sentences were attacks but only 38 % on the government side. The site uses +1: 24 of 25 and 21 of 25.
-  It then finds roughly 24 % (opposition) and 12 % (government side) of attacks, so **sides are never ranked
-  together**. The cut-off was chosen on that same check, so expect slightly worse.
+- **v0.2** (`hostility_second.py embed`, then `train`, then `apply`; run after `hostility_score.py`). A blind check of
+  601 sentences showed v0.1 was right only about 70 % of the time at its cut-off (+1), not the 45 of 50 first reported:
+  that figure came from the check used to choose the cut-off. A second model (layers 17, 20, 24, about 2,500 labels) now
+  re-reads the 47,596 sentences above -1 and keeps those above +1: 2,725 clear attacks instead of 7,985.
+- Fresh blind test, never used for training, cut-off fixed beforehand (`second_test.csv`): **112 of 142 right (79 %)**;
+  opposition 50 of 60, government side 37 of 52, ministers 25 of 30 (95 % margins 72-91, 58-82, 66-93).
+  (The sample was drawn from what an earlier fit placed above +0.5, so 157 later additions are thinly covered.)
+  The ranking lists only people with 5 or more marked sentences.
+  Just under the cut-off about 6 in 10 were attacks too, so it misses more than half of them. How evenly it misses them
+  between sides is unknown, so **sides are never ranked together**. Same AI for labels and checks.
 - A person's figure is attacks per 100 sentences, with a 95 % margin that treats the speech as the unit.
+
+## Wording repairs
+
+`fr/wording.py` leaves out stage directions the record prints inside a speech ("Applaudissements...") before a tone is
+averaged (92 Assembly speeches change) and gives a debate one name ("(suite)", capitals, hyphens), 501 debates in all.
+
+## Links that stay valid
+
+`#/speech/<sitting>/<position>` is one speech. Filters name debates by slug and people by their Assembly number, not by
+row, so shared links survive a rebuild. The ranking can be downloaded as a CSV.
 
 ## Traps in the source, and what we do
 
@@ -117,7 +134,9 @@ python3.12 hostility_watch.py        # live view
   deputies: Spearman 0.97, median difference 0.3 points. The two largest gaps (Brun 45 against
   our 96, Delannoy) are deputies who left their group; we compare each ballot with the group they
   were in that day. Among the 540 who never changed, the largest gap is 8.4 points. The biggest
-  ones we looked at (Serva, Molac, Taupiac, Warsmann) are **not explained yet**.
+  ones we looked at (Serva, Molac, Taupiac, Warsmann) all sat in LIOT, a small group that often votes freely:
+  6-8 % of their votes are ties inside the group (left out here), and in 2-13 % they were its only voter, which counts as
+  voting with it (up to 1.7 points). That may explain part of the gap; **we have not shown that it does**.
 - "Took part in votes" is **not attendance**. Half of all votes had 130 voters or fewer.
 
 ## Licences
