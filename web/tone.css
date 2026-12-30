@@ -59,3 +59,4 @@
 .rank-lists li { display:grid; grid-template-columns:24px 46px minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); } .rank-n { font:600 18px var(--serif); color:var(--muted); text-align:right; }
 .rank-read { font-size:13px; } .rank-value { text-align:right; max-width:150px; } .rank-value > b { font-size:17px; } .rank-value small, .rank-value .dsc-interval { display:block; color:var(--muted); font-size:12px; line-height:1.4; margin:0; }
 @media (max-width:900px) { .rank-lists { grid-template-columns:minmax(0,1fr); } } @media (max-width:480px) { .rank-lists li { gap:8px; grid-template-columns:18px 46px minmax(0,1fr) auto; } .rank-value { max-width:108px; } }
+.dsc-attack { text-decoration:underline; text-decoration-color:#c2273f; text-decoration-thickness:2px; text-underline-offset:4px; } .dsc-attacks { display:inline-block; margin-right:12px; color:var(--neg); font-weight:600; } .rank-one ol { max-width:760px; }

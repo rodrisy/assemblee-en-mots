@@ -5,7 +5,7 @@ const D = {
   en: { h1:"How the Assembly speaks", alldebates:"All debates", alltab:"Speeches", more:"Show more debates", less:"Show fewer", legend:"Wedge size: number of speeches. Colour: average tone. Ministers count in the middle figure but have no wedge.", pick:"Choose a debate to see its deputies.", badge:"Experimental v0.01", how:"How it is measured",
     lead:"Every speech in the French National Assembly since July 2024 gets a value from −1 to +1, sentence by sentence, in French. It describes the wording, not the speaker's stance: a speech about a war reads negative even when it calls for help.",
     band:{ negative:"Negative", neutral:"Neutral", positive:"Positive" }, all:"All tones", search:"What debate are you interested in?", nomatch:"No debate matches that", clear:"Clear debate", anytime:"Any time", from:"From", to:"To", apply:"Apply",
-    sort:{ newest:"Newest first", oldest:"Oldest first", most_negative:"Most negative first", most_positive:"Most positive first" }, sortby:"Sort by",
+    sort:{ newest:"Newest first", oldest:"Oldest first", most_negative:"Most negative first", most_positive:"Most positive first", most_attacks:"Most attacks first" }, attack:"Clear attack on somebody", attacks1:"1 clear attack", attacksn:"{n} clear attacks", anote:"Red underline: a clear attack on a person, a group or the government itself. Milder ones are often missed.", sortby:"Sort by",
     topics:"Debates", tiles:"Tiles", list:"List", size:"· tile size = number of speeches", hide:"Hide", show:"Show", tilesnote:"The {shown} debates with most speeches. Switch to List for all {total}, or search. Click a tile to choose it.",
     listnote:"Average tone of the speeches in a debate. Debates with fewer than 30 scored speeches are not shown.", about:"About these numbers", empty:"No debate has enough scored speeches in this period.",
     coverage:"The name of a debate is the Assembly's own. Debates left out of tiles and list for having fewer than 30 speeches in this period: {hidden}; search still finds them. The committee on a card is the one in charge of the bill debated, known for {com} of {all} speeches.",
@@ -24,7 +24,7 @@ const D = {
   fr: { h1:"Comment parle l’Assemblée", alldebates:"Tous les débats", alltab:"Discours", more:"Afficher plus de débats", less:"Afficher moins", legend:"Taille : nombre de discours. Couleur : ton moyen. Les ministres comptent dans le chiffre central mais n’ont pas de part.", pick:"Choisissez un débat pour voir ses députés.", badge:"Expérimental v0.01", how:"Comment c’est mesuré",
     lead:"Chaque discours à l’Assemblée nationale depuis juillet 2024 reçoit une valeur de −1 à +1, phrase par phrase, en français. Elle décrit les mots employés, pas la position de la personne : un discours sur une guerre paraît négatif même s’il appelle à l’aide.",
     band:{ negative:"Négatif", neutral:"Neutre", positive:"Positif" }, all:"Tous les tons", search:"Quel débat vous intéresse ?", nomatch:"Aucun débat ne correspond", clear:"Effacer le débat", anytime:"Toutes les dates", from:"Du", to:"Au", apply:"Appliquer",
-    sort:{ newest:"Plus récents d’abord", oldest:"Plus anciens d’abord", most_negative:"Plus négatifs d’abord", most_positive:"Plus positifs d’abord" }, sortby:"Trier par",
+    sort:{ newest:"Plus récents d’abord", oldest:"Plus anciens d’abord", most_negative:"Plus négatifs d’abord", most_positive:"Plus positifs d’abord", most_attacks:"Plus d’attaques d’abord" }, attack:"Attaque nette contre quelqu’un", attacks1:"1 attaque nette", attacksn:"{n} attaques nettes", anote:"Soulignement rouge : une attaque nette contre une personne, un groupe ou le gouvernement lui-même. Les plus légères échappent souvent à la mesure.", sortby:"Trier par",
     topics:"Débats", tiles:"Tuiles", list:"Liste", size:"· taille = nombre de discours", hide:"Masquer", show:"Afficher", tilesnote:"Les {shown} débats comptant le plus de discours. Passez à la liste pour voir les {total}, ou cherchez. Cliquez sur une tuile pour la choisir.",
     listnote:"Ton moyen des discours d’un débat. Les débats comptant moins de 30 discours ne sont pas affichés.", about:"À propos de ces chiffres", empty:"Aucun débat n’a assez de discours sur cette période.",
     coverage:"Le nom d’un débat est celui de l’Assemblée. Débats absents des tuiles et de la liste car comptant moins de 30 discours sur la période : {hidden} ; la recherche les trouve quand même. La commission indiquée sur une fiche est celle saisie au fond, connue pour {com} discours sur {all}.",
@@ -92,8 +92,8 @@ function grouped(rows, key) {
 
 /* ---- the sentences of a speech: tone-sentences.tsx ---- */
 const strength = (score) => Math.max(0, 0.2 + (Math.min(1, Math.abs(score)) - 0.3) * (0.4 / 0.69));
-const sentenceFlow = (list) => `<p class="dsc-sentence-flow" lang="fr">${list.map(([score, text]) => `<span class="dsc-sentence ${score < 0 ? "dsc-negative" : "dsc-positive"}" tabindex="0" data-value="${toneValue(score)}" style="--dsc-strength:${strength(score).toFixed(3)}">${esc(text)}<span class="sr-only"> (${d_("band")[bandOf(score)]} ${toneValue(score)})</span></span>`).join(" ")}</p>
-  <p class="dsc-sentences-note">${d_("snote")}</p><p class="dsc-sentences-note">${d_("model")}</p>`;
+const sentenceFlow = (list) => `<p class="dsc-sentence-flow" lang="fr">${list.map(([score, text, attack]) => `<span class="dsc-sentence ${score < 0 ? "dsc-negative" : "dsc-positive"}${attack ? " dsc-attack" : ""}" tabindex="0" data-value="${toneValue(score)}${attack ? ` · ${d_("attack")}` : ""}" style="--dsc-strength:${strength(score).toFixed(3)}">${esc(text)}<span class="sr-only"> (${d_("band")[bandOf(score)]} ${toneValue(score)}${attack ? `, ${d_("attack")}` : ""})</span></span>`).join(" ")}</p>
+  ${list.some((one) => one[2]) ? `<p class="dsc-sentences-note">${d_("anote")}</p>` : ""}  <p class="dsc-sentences-note">${d_("snote")}</p><p class="dsc-sentences-note">${d_("model")}</p>`;
 const LINES = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const toggle = (id) => `<div class="dsc-sentences"><div class="dsc-sentences-bar"><button class="dsc-toggle" type="button" aria-expanded="false" aria-controls="said-${id}" data-said="${id}">${LINES}<span>${d_("per")}</span></button></div><div id="said-${id}" hidden></div></div>`;
 /** Opens and closes the sentences of the cards inside `box`; `load(id)` gives `{list, link}`. */
@@ -111,12 +111,12 @@ function wireSentences(box, load) {
 }
 
 /** One speech: discourse-card.tsx. */
-function speechCard({ id, name, photo = "", href, color, meta, title, titleHref, score, neg, pos, tags = "" }) {
+function speechCard({ id, name, photo = "", href, color, meta, title, titleHref, score, neg, pos, tags = "", attacks = 0 }) {
   const shares = fill(d_("shares"), { n: share(neg), p: share(pos) });
   return `<article class="cmp-card dsc-card"><header class="dsc-card-who">${face(name, color, "", photo)}<div class="dsc-card-id">${href ? `<a class="dsc-card-name" href="${href}">${esc(name)}</a>` : `<span class="dsc-card-name">${esc(name)}</span>`}<span class="dsc-card-meta">${meta}</span></div>${chip(score)}</header>
     <h3 lang="fr">${titleHref ? `<a href="${titleHref}">${esc(title)}</a>` : esc(title || d_("untitled"))}</h3>
     <p class="dsc-card-bar" ${tip({ title: name, score, line: shares })}>${bar(neg, pos)}<span class="sr-only">${shares}</span></p>
-    <footer class="dsc-card-foot"><div class="dsc-card-topics">${tags}</div>${toggle(id)}</footer></article>`;
+    <footer class="dsc-card-foot"><div class="dsc-card-topics">${attacks ? `<span class="dsc-attacks">${attacks === 1 ? d_("attacks1") : fill(d_("attacksn"), { n: num(attacks) })}</span>` : ""}${tags}</div>${toggle(id)}</footer></article>`;
 }
 
 function pager(current, total, href) {
@@ -152,7 +152,7 @@ const GOV = -1, NOGROUP = -2;
 async function loadFeed() {
   if (feed) return feed;
   const data = await get("discourse.json");
-  const rows = data.rows.map((r, i) => ({ i, day: data.days[r[0]], topic: r[1], com: r[2], person: r[3], group: r[4], side: data.sides[r[5]], score: r[6], neg: r[7], pos: r[8] }));
+  const rows = data.rows.map((r, i) => ({ i, day: data.days[r[0]], topic: r[1], com: r[2], person: r[3], group: r[4], side: data.sides[r[5]], score: r[6], neg: r[7], pos: r[8], attacks: r[9], said: r[10] }));
   return feed = { ...data, rows };
 }
 const groupName = (g) => g === GOV ? d_("gov") : g === NOGROUP ? d_("nogroup") : I.groups[g].code;
@@ -172,7 +172,7 @@ async function discoursePage(query) {
   const inTime = F.rows.filter((r) => (!q.from || r.day >= q.from) && (!q.to || r.day <= q.to));
   const onTopic = picked === null ? inTime : inTime.filter((r) => com !== null ? r.com === com : r.topic === chosen);
   const toned = q.band ? onTopic.filter((r) => bandOf(r.score) === q.band) : onTopic, listed = [...facets(toned)];
-  if (q.sort === "oldest") listed.reverse(); else if (q.sort === "most_negative") listed.sort((a, b) => a.score - b.score); else if (q.sort === "most_positive") listed.sort((a, b) => b.score - a.score);
+  if (q.sort === "oldest") listed.reverse(); else if (q.sort === "most_negative") listed.sort((a, b) => a.score - b.score); else if (q.sort === "most_positive") listed.sort((a, b) => b.score - a.score); else if (q.sort === "most_attacks") listed.sort((a, b) => b.attacks - a.attacks || a.score - b.score);
   const everyTopic = grouped(inTime.filter((r) => r.topic >= 0), (r) => r.topic), topics = everyTopic.filter((s) => s.n >= MIN_ROW);
   const faceted = Object.values(sel).some((list) => list.length), view = ["sides", "groups", "people"].includes(q.tab) ? q.tab : null;
   const rowTip = (s, title) => tip({ title, score: s.mean, range: s.n > 1 ? range(s) : "", line: `${speeches_(s.n)} · ${fill(d_("spread"), { n: share(s.neg), u: share(Math.max(0, 1 - s.neg - s.pos)), p: share(s.pos) })}`, warning: s.n < MIN_ROW ? d_("few") : "" });
@@ -214,7 +214,7 @@ async function discoursePage(query) {
   const chosenFacets = ["side", "group", "person"].filter((kind) => sel[kind].length), whole = picked !== null && !faceted && !q.band && onTopic.length ? summary(onTopic) : null;
   const pages = Math.max(1, Math.ceil(listed.length / FEED)), page = Math.min(pages, Math.max(1, +q.page || 1));
   const card = (r) => { const [id, name, isDeputy] = F.people[r.person];
-    return speechCard({ id: r.i, name, photo: M.people[id], href: isDeputy ? `#/deputy/${id}/tone` : "", color: groupColor(r.group), title: F.topics[r.topic], titleHref: r.topic >= 0 && r.topic !== chosen ? href({ topic: String(r.topic) }) : "", score: r.score, neg: r.neg, pos: r.pos,
+    return speechCard({ id: r.i, name, photo: M.people[id], href: isDeputy ? `#/deputy/${id}/tone` : "", color: groupColor(r.group), title: F.topics[r.topic], titleHref: r.topic >= 0 && r.topic !== chosen ? href({ topic: String(r.topic) }) : "", score: r.score, neg: r.neg, pos: r.pos, attacks: r.attacks,
       meta: `<span class="dsc-card-group">${r.group === NOGROUP ? "" : r.group >= 0 && M.groups[I.groups[r.group].code] ? logo(M.groups[I.groups[r.group].code]) : `<i class="dot" style="background:${esc(groupColor(r.group))}"></i>`}${esc(groupName(r.group))}</span>${r.side === "unaligned" || r.side === "government" ? "" : `<span>${d_("side")[r.side]}</span>`}<time datetime="${r.day}">${day(r.day)}</time>`,
       tags: r.com >= 0 ? `<ul class="dsc-tags"><li><a href="${href({ topic: `c${r.com}` })}"${r.com === com ? ' aria-current="true"' : ""}>${d_("committee")} ${esc(topic(F.committees[r.com]))}</a></li></ul>` : "" }); };
 

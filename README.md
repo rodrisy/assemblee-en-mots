@@ -73,6 +73,27 @@ $PY tone_summary.py && python3.12 export_site.py
 - `candidates.json` is provisional: Toute l'Europe's list of 24 Dec 2026 plus Xavier Bertrand.
 - Gap: the 2017-2022 Assembly file (149 MB) keeps cutting off while downloading.
 
+## Hostility (clear attacks)
+
+```bash
+$PY hostility_score.py --status      # what is scored
+$PY hostility_filter.py              # about 2 minutes: which sentences the big model must read
+$PY hostility_score.py               # resumable; writes attacks.csv when finished
+python3.12 hostility_watch.py        # live view
+```
+
+- An attack goes after a person, group or the government itself; criticism of a policy does not count. Rules and
+  labels: `data/validation/hostility_an/`. All labels are by an AI (Claude), **not by a person**.
+- `hostility_model.npz`: logistic regression on layers 17 and 24 of the tone model, 830 training sentences.
+  300 unseen sentences: AUC 0.97 (tone alone 0.69), but only 23 attacks among them.
+- 332,880 of 754,957 sentences read by the big model. A small filter set aside the other 422,077 as very unlikely;
+  on a random sample it lost about 10 % of the attacks among the less negative sentences, about 1 % of all.
+- Second blind check, 290 sentences by side (`audit_by_side.csv`): at the loose cut-off (-1) 59 % of flagged
+  opposition sentences were attacks but only 38 % on the government side. The site uses +1: 24 of 25 and 21 of 25.
+  It then finds roughly 24 % (opposition) and 12 % (government side) of attacks, so **sides are never ranked
+  together**. The cut-off was chosen on that same check, so expect slightly worse.
+- A person's figure is attacks per 100 sentences, with a 95 % margin that treats the speech as the unit.
+
 ## Traps in the source, and what we do
 
 1. **A seat's `dateDebut` is the election day, not the day someone took office.** Used naively,

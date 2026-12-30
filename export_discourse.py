@@ -21,6 +21,7 @@ from fr.sides import Sides
 
 CHUNK = 100
 RUN = "parlasent_v0.2.0_an"
+HOSTILITY = "hostility_v0.1_an"
 GOVERNMENT, NOBODY = -1, -2                         # in place of a group
 SIDES = ["opposition", "majority", "government", "unaligned"]
 csv.field_size_limit(10 ** 9)
@@ -93,6 +94,13 @@ def write(db, data, raw, g_index, group_code, write_json) -> dict:
                     round(float(score["score"]), 4), round(float(score["neg_share"]), 3), round(float(score["pos_share"]), 3)])
 
     said = sentences_of(data / "scores" / RUN)
+    # hostility_score.py: a third value marks a sentence that clearly attacks somebody
+    attacks = Counter()
+    for row in rows(data / "scores" / HOSTILITY / "attacks.csv"):
+        said[row["speech_id"]][int(row["sent_idx"])].append(1)
+        attacks[row["speech_id"]] += 1
+    for row, s in zip(out, speeches):
+        row += [attacks[f"{s[0]}:{s[1]}"], len(said[f"{s[0]}:{s[1]}"])]
     for first in range(0, len(speeches), CHUNK):
         write_json(f"sentences/{first // CHUNK}.json", [[s[0], s[6] or "", said[f"{s[0]}:{s[1]}"]] for s in speeches[first:first + CHUNK]])
     days = sorted({row[0] for row in out})
