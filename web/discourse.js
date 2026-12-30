@@ -262,5 +262,19 @@ document.addEventListener("pointermove", (event) => {
   tipBox.hidden = false; tipBox.style.left = `${Math.min(event.clientX + 14, innerWidth - 250)}px`; tipBox.style.top = `${Math.min(event.clientY + 14, innerHeight - 110)}px`;
 });
 addEventListener("hashchange", () => { tipBox.hidden = true; tipOf = null; });
+
+/* The value of one sentence, above the line pointed at. Not a ::after of the sentence: a sentence runs over
+   several lines, and Safari squeezes a box placed in it to the width left on the first one. */
+const valueBox = document.createElement("div"); valueBox.className = "dsc-value"; valueBox.hidden = true; valueBox.setAttribute("aria-hidden", "true"); document.body.append(valueBox);
+const hideValue = () => { valueBox.hidden = true; };
+function showValue(sentence, x, y) {
+  const lines = [...sentence.getClientRects()], line = lines.find((r) => y >= r.top && y <= r.bottom && x >= r.left && x <= r.right) ?? lines[0];
+  valueBox.textContent = sentence.dataset.value; valueBox.hidden = false;
+  const { width, height } = valueBox.getBoundingClientRect(), left = x === undefined ? line.left : x - width / 2;
+  valueBox.style.left = `${Math.max(4, Math.min(left, document.documentElement.clientWidth - width - 4))}px`; valueBox.style.top = `${line.top >= height ? line.top - height : line.bottom}px`;
+}
+document.addEventListener("pointermove", (event) => { if (event.pointerType === "touch") return; const sentence = event.target.closest?.(".dsc-sentence"); if (sentence) showValue(sentence, event.clientX, event.clientY); else hideValue(); });
+document.addEventListener("focusin", (event) => { if (event.target.matches?.(".dsc-sentence")) showValue(event.target); });
+document.addEventListener("focusout", hideValue); addEventListener("scroll", hideValue, { passive: true }); addEventListener("hashchange", hideValue);
 document.addEventListener("click", (event) => document.querySelectorAll("details.dsc-menu[open],details.mobile-nav[open],details.language-picker[open]").forEach((menu) => { if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false; }));
 document.addEventListener("keydown", (event) => { if (event.key === "Escape") document.querySelectorAll("details.dsc-menu[open],details.mobile-nav[open],details.language-picker[open]").forEach((menu) => { menu.open = false; }); });
